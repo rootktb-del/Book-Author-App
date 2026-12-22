@@ -1,108 +1,163 @@
 # Laravel 12 Book & Author CRUD Application
 
-A full-featured, standard Laravel 12 web application built for managing Books and Authors with full CRUD functionality, SQLite database, Eloquent relationships, Form Request validation, Tailwind CSS Blade views, and search capability.
+A Laravel-based Program that allows you to manage books and their authors.
+
+The application provides functionality for organizing book records, managing author information, and maintaining relationships between books and authors.
+
+It uses SQLite for database management and Docker for containerization, making the application easier to set up and run across different environments.
+
 
 ---
 
-## Features
 
-- **Resource Controllers**: RESTful routes and resource controllers (`AuthorController`, `BookController`) implementing all 7 CRUD actions (`index`, `create`, `store`, `show`, `edit`, `update`, `destroy`).
-- **Eloquent Relationships**:
-  - `Author` model `hasMany(Book::class)`
-  - `Book` model `belongsTo(Author::class)` with cascading delete on foreign key.
-- **Form Request Validation**:
-  - `StoreAuthorRequest` & `UpdateAuthorRequest`: `name` (required, string, max:255), `birth_date` (required, date).
-  - `StoreBookRequest` & `UpdateBookRequest`: `title` (required, string, max:255), `author_id` (required, exists:authors,id), `published_date` (required, date).
-- **Blade Views & Layout**: Clean, modern UI styled with Tailwind CSS, header navigation, flash notifications, pre-populated edit forms, and contextual actions.
-- **Search Filtering**:
-  - Authors search by name (`?search=...`).
-  - Books search by title (`?search=...`).
-- **Factories & Seeders**: Realistic sample data using Faker (`AuthorFactory`, `BookFactory`, `DatabaseSeeder`).
-- **Automated Feature Tests**: Comprehensive PHPUnit/Pest test coverage for both Author and Book CRUD endpoints.
+## Tech stack
+
+- Backend: PHP, Laravel 12
+- Database: SQLite
+- Frontend: HTML, CSS, Bootstrap
+- Containerization: Docker, Docker Compose
+- Version Control: Git, GitHub
+
 
 ---
 
-## Requirements
-
-- **PHP**: ^8.2 or PHP 8.5+
-- **Composer**: ^2.0
-- **SQLite3** extension enabled
-
----
 
 ## Setup Instructions
 
-### 1. Clone the Repository & Navigate to Directory
-```bash
-git clone <repository-url> book-author-app
-cd book-author-app
-```
+### 1. Clone the Repository
 
-### 2. Install PHP Dependencies
-```bash
-composer install
-```
+- In Terminal, run:
+git clone https://github.com/rootktb-del/Book-Authot-App.git
+cd Book-Author-App
+
+
+### 2. Build Docker image
+
+- In Terminal, run:
+docker build -t book-author-app .
+
 
 ### 3. Environment Configuration
-Copy `.env.example` to `.env`:
-```bash
-cp .env.example .env
-```
-Ensure your `.env` file uses SQLite:
-```env
-DB_CONNECTION=sqlite
-# DB_DATABASE is automatically set to database/database.sqlite by default in Laravel 12
-```
 
-Generate the application key:
-```bash
+1- Create ".env" using a copy of ".env.example":
+
+- In Terminal, run:
+
+cp .env.example .env
+
+
+2- Generate the application key:
+
+- In Terminal, run:
+
 php artisan key:generate
-```
+
 
 ### 4. Initialize Database & Run Migrations with Seeders
-Create the SQLite database file if it does not exist:
-```bash
+
+1- Create the SQLite database file if it does not exist:
+
+- In Terminal, run:
+
 touch database/database.sqlite
-```
 
-Run database migrations and seed realistic sample data:
-```bash
+
+2- Run database migrations and seed realistic sample data:
+
+- In Terminal, run:
+
 php artisan migrate:fresh --seed
-```
 
-### 5. Run the Local Development Server
-Start the local server:
-```bash
-php artisan serve
-```
 
-Visit the application in your web browser:
-[http://127.0.0.1:8000](http://127.0.0.1:8000) (redirects to `/authors`).
+### 5. Run Container server
+
+- In Terminal, run:
+
+docker run -p 8000:8000 book-author-app
+
+
+- Visit the application in your web browser:
+[http://127.0.0.1:8000]
+
+
+
+
+### Note: While making the program I couldn't run the server normally.
+
+When I ran it normally it kept giving me an error saying that "sessions" DB doesn't exist, when it does exist in the migrations, I tried wiping the database fresh and running it again but it didn't work, I tried looking for a solution but I couldnt find any, I ran it with persistent data, and it worked.
+
+So I ran it with a persistent database using:
+
+> docker run -p 8000:8000 -v "${PWD}/database:/var/www/database" book-author-app
+
+I'm not sure if the problem is in my laptop or what, but it's the only way it worked.
+
 
 ---
 
-## Running Automated Tests
 
-To execute the automated feature test suite:
-```bash
-php artisan test
-```
+## Stopping the container and cleaning up
+
+All steps are done in the Terminal
+
+
+### 1. Get the Container ID
+
+docker ps -a
+
+### 2. Stop and Remove the Container
+
+docker stop <container-id>
+
+docker rm <container-id>
+
+(the container ID is from the previous section)
+
+### 3. Remove the Docker Image
+
+docker rmi book-author-app
+
+### 4. Delete the Project Directory
+
+>- On Linux/macOS:
+
+rm -rf Book-Author-App
+
+>- On Windows PowerShell:
+
+Remove-Item -Recurse -Force .\Book-Author-Ap
+
 
 ---
 
-## Codebase Structure Overview
 
-- `app/Models/Author.php` - Author Eloquent model (`hasMany` Books).
-- `app/Models/Book.php` - Book Eloquent model (`belongsTo` Author).
-- `app/Http/Controllers/AuthorController.php` - Author resource controller.
-- `app/Http/Controllers/BookController.php` - Book resource controller.
-- `app/Http/Requests/` - Form request validation classes.
-- `database/migrations/` - Database table schemas with FK constraints.
-- `database/factories/` - Model factories using Faker.
-- `database/seeders/DatabaseSeeder.php` - Populates sample authors & books.
-- `resources/views/` - Blade templates (`layouts/app.blade.php`, `authors/`, `books/`).
-- `tests/Feature/` - Integration tests for Authors and Books CRUD.
+## Configuration Notes
+
+- Port: Docker maps the container's port "8000" to your computer's port "8000", and it is accessible through http://localhost:8000
+
+- Database: The application uses SQLite
+
+- Environment: Laravel environment configuration is handled inside the Docker image
+
+- Persistent Storage (Optional): Mounting `./database` to `/var/www/database` keeps the SQLite database on your computer between container runs
 
 
-# Attribution:
-Program cloned from: https://github.com/JamesBacas/Book-Author-App?utm_source=chatgpt.com
+---
+
+
+## Testing the Application
+
+1- Create a few Authors and books
+
+2-  Verify that the authors and books lists loads correctly
+
+3- Check that books are associated with the correct author
+
+4- Try adding or deleting a record and verify that the changes are saved
+
+---
+
+
+## Attribution:
+
+Program cloned from: https://github.com/JamesBacas/Book-Author-App
