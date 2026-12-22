@@ -102,3 +102,7 @@ php artisan test
 - `database/seeders/DatabaseSeeder.php` - Populates sample authors & books.
 - `resources/views/` - Blade templates (`layouts/app.blade.php`, `authors/`, `books/`).
 - `tests/Feature/` - Integration tests for Authors and Books CRUD.
+
+
+# Attribution:
+Program cloned from: https://github.com/JamesBacas/Book-Author-App?utm_source=chatgpt.com
