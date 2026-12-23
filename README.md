@@ -98,7 +98,7 @@ I'm not sure if the problem is in my laptop or what, but it's the only way it wo
 
 ## Stopping the container and cleaning up
 
-All steps are done in the Terminal
+Note: All steps are done in the Terminal
 
 
 ### 1. Get the Container ID
@@ -140,6 +140,61 @@ Remove-Item -Recurse -Force .\Book-Author-Ap
 - Environment: Laravel environment configuration is handled inside the Docker image
 
 - Persistent Storage (Optional): Mounting `./database` to `/var/www/database` keeps the SQLite database on your computer between container runs
+
+
+---
+
+
+## VPS  Deployment
+
+Note: these commands are in the VPS terminal
+
+
+
+### 1. Open the VPS
+([https://labs.iximiuz.com/playgrounds/ubuntu-26-04] was used by me)
+
+
+### 2. Install Git and Docker
+
+sudo apt install -y git docker.io
+
+
+### 3. Start Docker
+
+sudo systemctl start docker
+
+
+### 4. Clone the project
+
+git clone https://github.com/rootktb-del/Book-Author-App
+
+
+### 5. Build the Docker Image
+
+sudo docker build -t book-author-app .
+
+
+### 6. Run the Docker Container
+
+sudo docker run -d -p 8000:8000 --name book-author-app-container book-author-app
+
+
+### 7. Open the project
+
+Go to:
+[http://localhost:8000/]
+I was using a free version and it doesn't allow you to make a production URL, only a local enviornment that only lasts an hour.
+
+
+
+
+- ## Production URL
+
+I used the free version of iximiuz Ubuntu Playground, it gave me a temporary local environment for one hour, and the application can only be accessed locally while the playground is running.
+
+There is no Externally accessible server and no public production URL
+
 
 
 ---
